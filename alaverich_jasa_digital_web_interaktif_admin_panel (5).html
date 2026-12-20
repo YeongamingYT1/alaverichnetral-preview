@@ -1,0 +1,1809 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alaverich Jasa Digital — Bikin Brand Kamu Naik Level!</title>
+
+    <!-- Google Fonts: Fredoka (Arcade Display), Plus Jakarta Sans (Body), Cinzel (Elegan) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        game: ['Fredoka', 'sans-serif'],
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        royal: ['Cinzel', 'serif']
+                    },
+                    colors: {
+                        ink: '#1C1929',
+                        cream: '#FFF8EB',
+                        coral: '#FF5E5B',
+                        cyanPop: '#00C2D1',
+                        sunny: '#FFD166',
+                        bronzeLight: '#F7DF9C',
+                        bronzeGold: '#D4AF37',
+                        bronzeDeep: '#B87333',
+                        obsidian: '#141320',
+                        royalNavy: '#0B132B'
+                    }
+                }
+            }
+        };
+    </script>
+
+    <style>
+        /* =========================================================
+           4-MODE NEO-ARCADE BRONZE THEME VARIABLES
+           ========================================================= */
+        :root,
+        body[data-theme="ceria"] {
+            --bg-page: #FFF8EB;
+            --bg-surface: #FFFFFF;
+            --bg-surface-alt: #FFF1D6;
+            --bg-hero: radial-gradient(circle at 12% 18%, rgba(255, 209, 102, 0.45) 0%, transparent 42%),
+                       radial-gradient(circle at 88% 22%, rgba(0, 194, 209, 0.25) 0%, transparent 40%),
+                       radial-gradient(circle at 75% 85%, rgba(255, 94, 91, 0.18) 0%, transparent 38%),
+                       #FFF8EB;
+            --bg-band: linear-gradient(180deg, #FFF1D6 0%, #FFF8EB 100%);
+            --text-main: #1C1929;
+            --text-muted: #524D66;
+            --border-color: #1C1929;
+            --border-w: 3px;
+            --shadow-card: 6px 6px 0 #1C1929;
+            --shadow-card-hover: 9px 9px 0 #B87333;
+            --shadow-btn: 0 4px 0 #1C1929;
+            --shadow-btn-hover: 0 6px 0 #1C1929;
+            --nav-bg: rgba(255, 248, 235, 0.94);
+            --nav-text: #1C1929;
+            --nav-active-bg: #FFD166;
+            --nav-active-text: #1C1929;
+            --marquee-bg: #1C1929;
+            --marquee-text: #FFD166;
+            --footer-bg: #141320;
+            --dot-pattern: rgba(184, 115, 51, 0.14);
+        }
+
+        body[data-theme="terang"] {
+            --bg-page: #F4F9FF;
+            --bg-surface: #FFFFFF;
+            --bg-surface-alt: #EBF4FF;
+            --bg-hero: linear-gradient(135deg, #FFFFFF 0%, #F0F7FF 60%, #FEF6E4 100%);
+            --bg-band: linear-gradient(180deg, #EBF4FF 0%, #F4F9FF 100%);
+            --text-main: #0F172A;
+            --text-muted: #475569;
+            --border-color: #CBD5E1;
+            --border-w: 2px;
+            --shadow-card: 0 10px 26px -6px rgba(15, 23, 42, 0.08);
+            --shadow-card-hover: 0 16px 32px -6px rgba(184, 115, 51, 0.24);
+            --shadow-btn: 0 4px 10px rgba(15, 23, 42, 0.12);
+            --shadow-btn-hover: 0 7px 16px rgba(184, 115, 51, 0.25);
+            --nav-bg: rgba(255, 255, 255, 0.94);
+            --nav-text: #0F172A;
+            --nav-active-bg: #FEF3C7;
+            --nav-active-text: #92400E;
+            --marquee-bg: #0F172A;
+            --marquee-text: #F7DF9C;
+            --footer-bg: #0F172A;
+            --dot-pattern: rgba(148, 163, 184, 0.22);
+        }
+
+        body[data-theme="gelap"] {
+            --bg-page: #0E1022;
+            --bg-surface: #171A33;
+            --bg-surface-alt: #202447;
+            --bg-hero: radial-gradient(circle at 15% 20%, rgba(0, 194, 209, 0.18) 0%, transparent 45%),
+                       radial-gradient(circle at 85% 25%, rgba(212, 175, 55, 0.18) 0%, transparent 45%),
+                       #0E1022;
+            --bg-band: linear-gradient(180deg, #14172E 0%, #0E1022 100%);
+            --text-main: #F8FAFC;
+            --text-muted: #94A3B8;
+            --border-color: #363C6B;
+            --border-w: 2px;
+            --shadow-card: 0 8px 24px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(212, 175, 55, 0.2);
+            --shadow-card-hover: 0 12px 30px rgba(0, 0, 0, 0.6), 0 0 18px rgba(0, 194, 209, 0.35);
+            --shadow-btn: 0 4px 0 #05060F;
+            --shadow-btn-hover: 0 6px 0 #05060F, 0 0 14px rgba(212, 175, 55, 0.35);
+            --nav-bg: rgba(14, 16, 34, 0.94);
+            --nav-text: #F8FAFC;
+            --nav-active-bg: #D4AF37;
+            --nav-active-text: #0E1022;
+            --marquee-bg: #171A33;
+            --marquee-text: #00C2D1;
+            --footer-bg: #080914;
+            --dot-pattern: rgba(212, 175, 55, 0.14);
+        }
+
+        body[data-theme="elegan"] {
+            --bg-page: #0B132B;
+            --bg-surface: #131E3D;
+            --bg-surface-alt: #1A284F;
+            --bg-hero: radial-gradient(circle at 20% 15%, rgba(212, 175, 55, 0.2) 0%, transparent 45%),
+                       radial-gradient(circle at 82% 80%, rgba(184, 115, 51, 0.18) 0%, transparent 45%),
+                       #0B132B;
+            --bg-band: linear-gradient(180deg, #101A36 0%, #0B132B 100%);
+            --text-main: #FBF6E9;
+            --text-muted: #B8C0D4;
+            --border-color: #C9A24B;
+            --border-w: 1.5px;
+            --shadow-card: 0 12px 30px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(247, 223, 156, 0.18);
+            --shadow-card-hover: 0 16px 36px rgba(0, 0, 0, 0.55), 0 0 20px rgba(212, 175, 55, 0.3);
+            --shadow-btn: 0 4px 14px rgba(0, 0, 0, 0.35);
+            --shadow-btn-hover: 0 8px 20px rgba(212, 175, 55, 0.35);
+            --nav-bg: rgba(11, 19, 43, 0.95);
+            --nav-text: #F7DF9C;
+            --nav-active-bg: linear-gradient(135deg, #F7DF9C, #C9A24B);
+            --nav-active-text: #0B132B;
+            --marquee-bg: #131E3D;
+            --marquee-text: #F7DF9C;
+            --footer-bg: #070C1C;
+            --dot-pattern: rgba(247, 223, 156, 0.12);
+        }
+
+        /* Base Styling */
+        body {
+            background-color: var(--bg-page);
+            color: var(--text-main);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+            transition: background-color 0.3s ease, color 0.3s ease;
+            background-image: radial-gradient(var(--dot-pattern) 1.5px, transparent 1.5px);
+            background-size: 26px 26px;
+        }
+
+        h1, h2, h3, .font-game { font-family: 'Fredoka', sans-serif; }
+        body[data-theme="elegan"] h1,
+        body[data-theme="elegan"] h2 { font-family: 'Cinzel', serif; }
+
+        /* Metallic Bronze-Gold Utility */
+        .bg-bronze-metallic {
+            background: linear-gradient(135deg, #F7DF9C 0%, #D4AF37 48%, #B87333 100%);
+        }
+        .text-bronze-metallic {
+            background: linear-gradient(135deg, #B87333 0%, #D4AF37 55%, #F7DF9C 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        body[data-theme="ceria"] .text-bronze-metallic,
+        body[data-theme="terang"] .text-bronze-metallic {
+            background: linear-gradient(135deg, #8F521B 0%, #B87333 50%, #D4AF37 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Theme-Aware Components */
+        #main-navbar {
+            background-color: var(--nav-bg);
+            color: var(--nav-text);
+            border-bottom: var(--border-w) solid var(--border-color);
+        }
+        .hero-section {
+            background: var(--bg-hero);
+            border-bottom: var(--border-w) solid var(--border-color);
+        }
+        .band-section {
+            background: var(--bg-band);
+            border-top: var(--border-w) solid var(--border-color);
+            border-bottom: var(--border-w) solid var(--border-color);
+        }
+        #main-footer {
+            background-color: var(--footer-bg);
+            border-top: var(--border-w) solid var(--border-color);
+        }
+
+        .text-muted-ui { color: var(--text-muted); }
+        .surface-ui { background-color: var(--bg-surface); color: var(--text-main); }
+        .surface-alt-ui { background-color: var(--bg-surface-alt); color: var(--text-main); }
+
+        /* Chunky Neo-Arcade Cards & Buttons */
+        .card-arcade {
+            background-color: var(--bg-surface);
+            color: var(--text-main);
+            border: var(--border-w) solid var(--border-color);
+            box-shadow: var(--shadow-card);
+            transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, background-color 0.3s ease;
+        }
+        .card-arcade:hover {
+            box-shadow: var(--shadow-card-hover);
+        }
+
+        .btn-arcade {
+            border: var(--border-w) solid var(--border-color);
+            box-shadow: var(--shadow-btn);
+            transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.15s ease;
+            cursor: pointer;
+            user-select: none;
+        }
+        .btn-arcade:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-btn-hover);
+            filter: brightness(1.04);
+        }
+        .btn-arcade:active {
+            transform: translateY(2px);
+            box-shadow: 0 1px 0 var(--border-color);
+        }
+
+        /* Nav Links */
+        .nav-link-pill {
+            color: var(--nav-text);
+            border: 2px solid transparent;
+            transition: all 0.18s ease;
+        }
+        .nav-link-pill:hover {
+            transform: translateY(-1px);
+            border-color: var(--border-color);
+        }
+        .nav-link-active {
+            background: var(--nav-active-bg) !important;
+            color: var(--nav-active-text) !important;
+            border-color: var(--border-color) !important;
+            box-shadow: 0 3px 0 rgba(0, 0, 0, 0.22);
+        }
+
+        /* Inputs in Dark/Elegan */
+        body[data-theme="gelap"] input,
+        body[data-theme="gelap"] select,
+        body[data-theme="gelap"] textarea,
+        body[data-theme="elegan"] input,
+        body[data-theme="elegan"] select,
+        body[data-theme="elegan"] textarea {
+            background-color: rgba(8, 10, 24, 0.85) !important;
+            color: #F8FAFC !important;
+            border-color: rgba(212, 175, 55, 0.4) !important;
+        }
+
+        /* Infinite Marquee Ticker */
+        .marquee-wrap {
+            background-color: var(--marquee-bg);
+            color: var(--marquee-text);
+            border-bottom: var(--border-w) solid var(--border-color);
+            overflow: hidden;
+            white-space: nowrap;
+        }
+        .marquee-track {
+            display: inline-flex;
+            gap: 2.5rem;
+            animation: marqueeScroll 24s linear infinite;
+        }
+        .marquee-wrap:hover .marquee-track { animation-play-state: paused; }
+        @keyframes marqueeScroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* Animations */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) rotate(-1deg); }
+            50% { transform: translateY(-8px) rotate(1deg); }
+        }
+        .animate-float-sticker { animation: floatSlow 3.5s ease-in-out infinite; }
+
+        @keyframes popIn {
+            0% { opacity: 0; transform: translateY(10px) scale(0.97); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .page-enter { animation: popIn 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
+        /* 3D Tilt Guild Card */
+        #guild-card-3d {
+            transition: transform 0.15s ease-out, box-shadow 0.2s ease;
+            transform-style: preserve-3d;
+        }
+
+        #confetti-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9999;
+        }
+    </style>
+</head>
+<body data-theme="ceria" class="min-h-screen flex flex-col">
+
+    <!-- Confetti Overlay -->
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- Achievement & Notification Toasts (Top-Right below Navbar) -->
+    <div id="toast-container" class="fixed top-20 right-4 z-50 flex flex-col gap-2.5 pointer-events-none max-w-xs w-full"></div>
+
+    <!-- =========================================================
+         1. RAZOR-SHARP SINGLE-ROW NAVBAR
+         ========================================================= -->
+    <header id="main-navbar" class="sticky top-0 z-40 backdrop-blur-md transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+
+            <!-- LEFT: Brand (shrink-0, never wraps, razor-sharp obsidian-bronze badge) -->
+            <button onclick="navigateTo('home')" class="shrink-0 flex items-center gap-2.5 group focus:outline-none text-left whitespace-nowrap">
+                <div class="w-10 h-10 rounded-xl bg-obsidian border-2 border-bronzeGold shadow-[2px_2px_0_#B87333] flex items-center justify-center p-1.5 group-hover:scale-105 transition">
+                    <img src="Logo transparan.png" alt="Alaverich Crest" class="w-full h-full object-contain hidden" onload="this.classList.remove('hidden'); this.nextElementSibling.classList.add('hidden');" onerror="this.classList.add('hidden');">
+                    <!-- High-Craft Inline Metallic Bronze-Gold Winged 'A/V' Crest SVG -->
+                    <svg class="w-full h-full" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="alavGradNav" x1="10" y1="10" x2="90" y2="90" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#FFF0C2"/>
+                                <stop offset="48%" stop-color="#D4AF37"/>
+                                <stop offset="100%" stop-color="#B87333"/>
+                            </linearGradient>
+                        </defs>
+                        <!-- Winged Shield Crest -->
+                        <path d="M50 8L84 22V50C84 71 68 85 50 93C32 85 16 71 16 50V22L50 8Z" fill="#141320" stroke="url(#alavGradNav)" stroke-width="5"/>
+                        <!-- Winged A/V Monogram -->
+                        <path d="M22 36L40 44L50 20L60 44L78 36L66 64L50 80L34 64L22 36Z" fill="url(#alavGradNav)"/>
+                        <path d="M50 37L58 55H42L50 37Z" fill="#141320"/>
+                    </svg>
+                </div>
+                <div class="leading-none">
+                    <span class="block font-royal font-extrabold text-base sm:text-lg tracking-wider text-bronze-metallic">ALAVERICH</span>
+                    <span class="block text-[9px] font-extrabold tracking-[0.22em] uppercase text-muted-ui mt-0.5">JASA DIGITAL</span>
+                </div>
+            </button>
+
+            <!-- CENTER: 4 Clean Single-Line Nav Pills (Desktop) -->
+            <nav class="hidden lg:flex items-center gap-1.5 whitespace-nowrap">
+                <button onclick="navigateTo('home')" data-nav="home" class="nav-btn nav-link-pill px-4 py-1.5 rounded-xl font-game font-semibold text-sm whitespace-nowrap">Beranda</button>
+                <button onclick="navigateTo('portfolio')" data-nav="portfolio" class="nav-btn nav-link-pill px-4 py-1.5 rounded-xl font-game font-semibold text-sm whitespace-nowrap">Portofolio</button>
+                <button onclick="navigateTo('about')" data-nav="about" class="nav-btn nav-link-pill px-4 py-1.5 rounded-xl font-game font-semibold text-sm whitespace-nowrap">Tentang</button>
+                <button onclick="navigateTo('register')" data-nav="register" class="nav-btn nav-link-pill px-4 py-1.5 rounded-xl font-game font-semibold text-sm whitespace-nowrap">Daftar Klien</button>
+            </nav>
+
+            <!-- RIGHT: Compact Controls (Segmented 4-Mode Theme Pill + SFX + Admin + Mobile Toggle) -->
+            <div class="flex items-center gap-2 shrink-0 whitespace-nowrap">
+                <!-- Segmented 4-Mode Theme Switcher -->
+                <div class="flex items-center p-1 rounded-xl surface-alt-ui border-2 border-current/25" role="group" aria-label="Pilih Mode Tema">
+                    <button onclick="setTheme('ceria')" data-theme-btn="ceria" title="Mode Ceria" aria-label="Mode Ceria" class="theme-seg-btn w-7 h-7 rounded-lg flex items-center justify-center text-sm transition">🎨</button>
+                    <button onclick="setTheme('terang')" data-theme-btn="terang" title="Mode Terang" aria-label="Mode Terang" class="theme-seg-btn w-7 h-7 rounded-lg flex items-center justify-center text-sm transition">☀️</button>
+                    <button onclick="setTheme('gelap')" data-theme-btn="gelap" title="Mode Gelap" aria-label="Mode Gelap" class="theme-seg-btn w-7 h-7 rounded-lg flex items-center justify-center text-sm transition">🌙</button>
+                    <button onclick="setTheme('elegan')" data-theme-btn="elegan" title="Mode Elegan" aria-label="Mode Elegan" class="theme-seg-btn w-7 h-7 rounded-lg flex items-center justify-center text-sm transition">👑</button>
+                </div>
+
+                <!-- SFX Mute/Unmute -->
+                <button onclick="toggleSound()" id="sfx-btn" title="Suara Efek Arcade" aria-label="Toggle Suara" class="w-9 h-9 rounded-xl surface-ui border-2 border-current/25 flex items-center justify-center text-sm hover:scale-105 transition">
+                    <span id="sfx-emoji">🔊</span>
+                </button>
+
+                <!-- Admin Button -->
+                <button onclick="openAdminModal()" class="btn-arcade h-9 px-3 rounded-xl bg-bronze-metallic text-ink font-game font-bold text-xs flex items-center gap-1.5 whitespace-nowrap">
+                    <span>⚙️</span>
+                    <span class="hidden sm:inline">Admin</span>
+                </button>
+
+                <!-- Mobile Drawer Toggle -->
+                <button onclick="toggleMobileMenu()" aria-label="Buka Menu" class="lg:hidden w-9 h-9 rounded-xl bg-sunny text-ink border-2 border-ink flex items-center justify-center">
+                    <i class="fa-solid fa-bars text-sm"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Slide-Down Drawer -->
+        <div id="mobile-menu" class="hidden lg:hidden border-t border-current/15 surface-ui px-4 py-3 grid grid-cols-2 gap-2">
+            <button onclick="navigateTo('home')" data-nav="home" class="nav-btn nav-link-pill py-2.5 rounded-xl font-game font-semibold text-sm text-center">🏠 Beranda</button>
+            <button onclick="navigateTo('portfolio')" data-nav="portfolio" class="nav-btn nav-link-pill py-2.5 rounded-xl font-game font-semibold text-sm text-center">🏆 Portofolio</button>
+            <button onclick="navigateTo('about')" data-nav="about" class="nav-btn nav-link-pill py-2.5 rounded-xl font-game font-semibold text-sm text-center">⚔️ Tentang</button>
+            <button onclick="navigateTo('register')" data-nav="register" class="nav-btn nav-link-pill py-2.5 rounded-xl font-game font-semibold text-sm text-center">📜 Daftar Klien</button>
+        </div>
+    </header>
+
+    <!-- =========================================================
+         MAIN SPA PAGES
+         ========================================================= -->
+    <main class="flex-1">
+
+        <!-- =====================================================
+             PAGE 1: BERANDA (HOME)
+             ===================================================== -->
+        <section id="page-home" class="page-section page-enter">
+
+            <!-- Eye-Catching Neo-Arcade Hero -->
+            <div class="hero-section relative overflow-hidden py-12 sm:py-16 lg:py-20">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
+                    <div class="grid lg:grid-cols-12 gap-10 items-center">
+
+                        <!-- Hero Left -->
+                        <div class="lg:col-span-7 space-y-6">
+                            <!-- Floating Game Pills -->
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="px-3 py-1 rounded-full bg-sunny text-ink border-2 border-ink font-game font-bold text-xs shadow-[2px_2px_0_#1C1929]">⚡ FAST QUEST</span>
+                                <span class="px-3 py-1 rounded-full bg-cyanPop text-ink border-2 border-ink font-game font-bold text-xs shadow-[2px_2px_0_#1C1929]">🎮 INTERAKTIF</span>
+                                <span class="px-3 py-1 rounded-full bg-coral text-white border-2 border-ink font-game font-bold text-xs shadow-[2px_2px_0_#1C1929]">🏆 CUSTOM 100%</span>
+                            </div>
+
+                            <h1 class="text-4xl sm:text-5xl lg:text-[3.5rem] font-extrabold leading-[1.12] tracking-tight">
+                                Bikin Brand Kamu <span class="inline-block px-2.5 py-0.5 rounded-xl bg-sunny text-ink border-2 border-ink -rotate-1 shadow-[3px_3px_0_#1C1929]">Naik Level</span> &amp; <span class="text-bronze-metallic">Susah Dilupain!</span>
+                            </h1>
+
+                            <p class="text-base sm:text-lg text-muted-ui max-w-xl leading-relaxed">
+                                <strong>Alaverich Jasa Digital</strong> bantu bisnis dan personal brand tampil beda lewat website interaktif, redesign anti-bosan, desain medsos yang nge-pop, sampai video editing yang bikin orang betah nonton!
+                            </p>
+
+                            <!-- Chunky 3D CTAs -->
+                            <div class="flex flex-wrap gap-3.5 pt-1">
+                                <button onclick="navigateTo('register')" class="btn-arcade px-6 py-3.5 rounded-2xl bg-bronze-metallic text-ink font-game font-bold text-base flex items-center gap-2">
+                                    <span>🚀</span> Mulai Quest Sekarang
+                                </button>
+                                <button onclick="navigateTo('portfolio')" class="btn-arcade px-6 py-3.5 rounded-2xl surface-ui font-game font-bold text-base flex items-center gap-2">
+                                    <span>🏆</span> Lihat Hall of Fame
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Hero Right: Interactive 3D-Tilt Alaverich Guild Card -->
+                        <div class="lg:col-span-5 flex justify-center">
+                            <div id="guild-card-3d" class="card-arcade rounded-3xl p-6 sm:p-7 max-w-sm w-full bg-obsidian text-white relative" style="border-color: #D4AF37;">
+                                <div class="absolute -top-3.5 -right-3 px-3 py-1 rounded-full bg-sunny text-ink border-2 border-ink font-game font-bold text-xs shadow-[2px_2px_0_#1C1929] animate-float-sticker">
+                                    ⭐ GUILD RANK S+
+                                </div>
+
+                                <!-- Metallic Emblem Showcase -->
+                                <div class="flex items-center gap-4 mb-5">
+                                    <div class="w-20 h-20 rounded-2xl bg-gradient-to-br from-[#232138] to-[#0E0D18] border-2 border-bronzeGold flex items-center justify-center p-2.5 shrink-0 shadow-inner">
+                                        <img src="Logo transparan.png" alt="Alaverich Emblem" class="w-full h-full object-contain hidden" onload="this.classList.remove('hidden'); this.nextElementSibling.classList.add('hidden');" onerror="this.classList.add('hidden');">
+                                        <svg class="w-full h-full" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                            <defs>
+                                                <linearGradient id="alavGradHero" x1="10" y1="10" x2="90" y2="90" gradientUnits="userSpaceOnUse">
+                                                    <stop offset="0%" stop-color="#FFF0C2"/>
+                                                    <stop offset="48%" stop-color="#D4AF37"/>
+                                                    <stop offset="100%" stop-color="#B87333"/>
+                                                </linearGradient>
+                                            </defs>
+                                            <path d="M50 8L84 22V50C84 71 68 85 50 93C32 85 16 71 16 50V22L50 8Z" fill="#141320" stroke="url(#alavGradHero)" stroke-width="5"/>
+                                            <path d="M22 36L40 44L50 20L60 44L78 36L66 64L50 80L34 64L22 36Z" fill="url(#alavGradHero)"/>
+                                            <path d="M50 37L58 55H42L50 37Z" fill="#141320"/>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <div class="font-royal font-extrabold text-xl tracking-widest text-bronzeLight">ALAVERICH</div>
+                                        <div class="text-[11px] uppercase tracking-[0.2em] text-white/65">Creative Digital Guild</div>
+                                        <div class="mt-1.5 inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-cyanPop/20 text-cyanPop text-[10px] font-bold border border-cyanPop/40">
+                                            <span class="w-1.5 h-1.5 rounded-full bg-cyanPop animate-pulse"></span> OPEN FOR QUEST
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Animated RPG Studio Stats -->
+                                <div class="space-y-3 mb-5 bg-white/5 p-3.5 rounded-2xl border border-white/10">
+                                    <div>
+                                        <div class="flex justify-between text-xs font-bold mb-1"><span class="text-bronzeLight">✨ Kreativitas</span><span>99 / 100</span></div>
+                                        <div class="w-full h-2.5 rounded-full bg-white/10 overflow-hidden"><div class="h-full bg-bronze-metallic rounded-full" style="width: 99%;"></div></div>
+                                    </div>
+                                    <div>
+                                        <div class="flex justify-between text-xs font-bold mb-1"><span class="text-cyanPop">🔥 Daya Tarik</span><span>100 / 100</span></div>
+                                        <div class="w-full h-2.5 rounded-full bg-white/10 overflow-hidden"><div class="h-full bg-cyanPop rounded-full" style="width: 100%;"></div></div>
+                                    </div>
+                                    <div>
+                                        <div class="flex justify-between text-xs font-bold mb-1"><span class="text-sunny">⚡ Kecepatan</span><span>96 / 100</span></div>
+                                        <div class="w-full h-2.5 rounded-full bg-white/10 overflow-hidden"><div class="h-full bg-sunny rounded-full" style="width: 96%;"></div></div>
+                                    </div>
+                                </div>
+
+                                <!-- Fun Boost Button -->
+                                <button onclick="triggerHeroBoost()" class="btn-arcade w-full py-2.5 rounded-xl bg-coral text-white font-game font-bold text-xs sm:text-sm flex items-center justify-center gap-2" style="border-color: #FFF;">
+                                    <span>⚡</span> Tap Boost XP &amp; Cek Bonus!
+                                </button>
+                                <div id="hero-bonus-tip" class="hidden mt-3 px-3 py-2 rounded-xl bg-sunny/20 border border-sunny/50 text-sunny text-[11px] font-semibold text-center"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Infinite Animated Marquee Ticker -->
+            <div class="marquee-wrap py-3 font-game font-bold text-sm tracking-wider">
+                <div class="marquee-track">
+                    <span>✦ WEBSITE INTERAKTIF</span>
+                    <span>✦ REDESIGN ANTI-BOSAN</span>
+                    <span>✦ SOCIAL MEDIA DESIGN</span>
+                    <span>✦ VIDEO EDITING VIRAL</span>
+                    <span>✦ ALAVERICH JASA DIGITAL</span>
+                    <span>✦ WEBSITE INTERAKTIF</span>
+                    <span>✦ REDESIGN ANTI-BOSAN</span>
+                    <span>✦ SOCIAL MEDIA DESIGN</span>
+                    <span>✦ VIDEO EDITING VIRAL</span>
+                    <span>✦ ALAVERICH JASA DIGITAL</span>
+                </div>
+            </div>
+
+            <!-- Layanan Kami ("Pilih Quest Kamu") -->
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 py-16">
+                <div class="text-center max-w-2xl mx-auto mb-12">
+                    <span class="inline-block px-3.5 py-1 rounded-full bg-cyanPop text-ink border-2 border-ink font-game font-bold text-xs shadow-[2px_2px_0_#1C1929] mb-3">
+                        🎮 PILIH QUEST KAMU
+                    </span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold">Layanan Andalan Alaverich</h2>
+                    <p class="text-muted-ui mt-2">Setiap layanan dirancang biar brand kamu langsung mencuri perhatian. Klik <strong>Ambil Quest</strong> untuk langsung mulai!</p>
+                </div>
+                <div id="services-grid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+            </div>
+
+            <!-- Arena Ulasan Klien -->
+            <div class="band-section py-16">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6">
+                    <div class="grid lg:grid-cols-12 gap-8 items-start">
+
+                        <!-- Form Tulis Ulasan -->
+                        <div class="lg:col-span-5">
+                            <div class="card-arcade rounded-3xl p-6 sm:p-7">
+                                <div class="flex items-center gap-3 mb-5">
+                                    <div class="w-11 h-11 rounded-2xl bg-sunny text-ink border-2 border-ink flex items-center justify-center text-xl shadow-[2px_2px_0_#1C1929]">⭐</div>
+                                    <div>
+                                        <h3 class="text-xl font-extrabold">Arena Ulasan Klien</h3>
+                                        <p class="text-xs text-muted-ui">Pilih layanan yang mau kamu ulas (+30 XP!)</p>
+                                    </div>
+                                </div>
+
+                                <form id="review-form" class="space-y-4">
+                                    <div>
+                                        <label class="block text-xs font-bold uppercase tracking-wider mb-1.5">1. Pilih Layanan yang Diulas</label>
+                                        <!-- Clickable Service Pills -->
+                                        <div id="review-service-pills" class="flex flex-wrap gap-1.5 mb-2"></div>
+                                        <select id="rev-service" required class="w-full px-3.5 py-2.5 rounded-xl border-2 border-ink/30 text-sm font-semibold focus:outline-none focus:border-bronzeGold"></select>
+                                    </div>
+
+                                    <div>
+                                        <label class="block text-xs font-bold uppercase tracking-wider mb-1.5">2. Nama Kamu</label>
+                                        <input type="text" id="rev-name" required placeholder="Contoh: Raka Pratama" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-ink/30 text-sm focus:outline-none focus:border-bronzeGold">
+                                    </div>
+
+                                    <div>
+                                        <label class="block text-xs font-bold uppercase tracking-wider mb-1.5">3. Kasih Bintang</label>
+                                        <div class="flex items-center gap-1.5">
+                                            <button type="button" onclick="setReviewStars(1)" data-star="1" class="star-btn text-2xl text-sunny hover:scale-125 transition">★</button>
+                                            <button type="button" onclick="setReviewStars(2)" data-star="2" class="star-btn text-2xl text-sunny hover:scale-125 transition">★</button>
+                                            <button type="button" onclick="setReviewStars(3)" data-star="3" class="star-btn text-2xl text-sunny hover:scale-125 transition">★</button>
+                                            <button type="button" onclick="setReviewStars(4)" data-star="4" class="star-btn text-2xl text-sunny hover:scale-125 transition">★</button>
+                                            <button type="button" onclick="setReviewStars(5)" data-star="5" class="star-btn text-2xl text-sunny hover:scale-125 transition">★</button>
+                                            <span id="star-label" class="ml-2 text-xs font-bold text-muted-ui">5/5 Gokil!</span>
+                                        </div>
+                                    </div>
+
+                                    <div>
+                                        <label class="block text-xs font-bold uppercase tracking-wider mb-1.5">4. Cerita Pengalamanmu</label>
+                                        <textarea id="rev-comment" rows="3" required placeholder="Gimana hasil proyek bareng Alaverich?" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-ink/30 text-sm focus:outline-none focus:border-bronzeGold"></textarea>
+                                    </div>
+
+                                    <button type="submit" class="btn-arcade w-full py-3 rounded-2xl bg-cyanPop text-ink font-game font-bold text-sm">
+                                        🚀 Kirim Ulasan Sekarang
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+
+                        <!-- Live Filterable Reviews -->
+                        <div class="lg:col-span-7 space-y-5">
+                            <div class="flex flex-wrap items-center justify-between gap-3">
+                                <div>
+                                    <h2 class="text-2xl sm:text-3xl font-extrabold">Kata Mereka yang Udah Level Up</h2>
+                                    <p class="text-sm text-muted-ui">Filter ulasan langsung berdasarkan layanan favoritmu.</p>
+                                </div>
+                                <select id="rev-filter-select" onchange="renderReviews()" class="px-3.5 py-2 rounded-xl border-2 border-ink/30 text-xs font-bold surface-ui">
+                                    <option value="Semua">Semua Layanan</option>
+                                </select>
+                            </div>
+                            <div id="reviews-list" class="grid sm:grid-cols-2 gap-4"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             PAGE 2: PORTOFOLIO ("HALL OF FAME")
+             ===================================================== -->
+        <section id="page-portfolio" class="page-section hidden max-w-7xl mx-auto px-4 sm:px-6 py-14">
+            <div class="text-center max-w-2xl mx-auto mb-10">
+                <span class="inline-block px-3.5 py-1 rounded-full bg-sunny text-ink border-2 border-ink font-game font-bold text-xs shadow-[2px_2px_0_#1C1929] mb-3">
+                    🏆 HALL OF FAME
+                </span>
+                <h1 class="text-3xl sm:text-5xl font-extrabold">Portofolio Karya Alaverich</h1>
+                <p class="text-muted-ui mt-2">Intip karya-karya seru yang udah kami kerjakan. Semua bisa ditambah atau diedit langsung lewat Admin Panel!</p>
+            </div>
+
+            <!-- Dynamic Category Filters -->
+            <div id="portfolio-filters" class="flex flex-wrap justify-center gap-2.5 mb-10"></div>
+
+            <!-- Portfolio Grid -->
+            <div id="portfolio-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        </section>
+
+        <!-- =====================================================
+             PAGE 3: TENTANG KAMI ("GUILD LORE & STATS")
+             ===================================================== -->
+        <section id="page-about" class="page-section hidden max-w-7xl mx-auto px-4 sm:px-6 py-14 space-y-14">
+            <div class="grid lg:grid-cols-12 gap-8 items-center">
+                <div class="lg:col-span-6 space-y-4">
+                    <span class="inline-block px-3.5 py-1 rounded-full bg-bronze-metallic text-ink border-2 border-ink font-game font-bold text-xs shadow-[2px_2px_0_#1C1929]">
+                        ⚔️ GUILD LORE &amp; STATS
+                    </span>
+                    <h1 class="text-3xl sm:text-5xl font-extrabold">Bukan Agensi Kaku—Kami Partner Kreatif Bergaya Game!</h1>
+                    <p class="text-muted-ui leading-relaxed">
+                        <strong>Alaverich Jasa Digital</strong> dibangun buat kamu yang bosan sama tampilan digital yang gitu-gitu aja. Kami menggabungkan sentuhan warna bronze-emas yang ikonik dengan animasi seru dan desain yang langsung nempel di ingatan audiens.
+                    </p>
+                    <p class="text-muted-ui leading-relaxed">
+                        Mau bikin website bisnis, merombak web lama, ngisi feed medsos biar ramai, atau edit video biar FYP—semuanya kami kerjakan dengan komunikasi santai, cepat, dan hasil maksimal.
+                    </p>
+                </div>
+
+                <!-- Animated RPG Skill Bars -->
+                <div class="lg:col-span-6 card-arcade rounded-3xl p-6 sm:p-8 space-y-5">
+                    <h3 class="text-xl font-extrabold flex items-center gap-2"><span>⚡</span> Skill Tree Tim Alaverich</h3>
+                    <div class="space-y-4">
+                        <div>
+                            <div class="flex justify-between text-xs font-bold mb-1"><span>💻 Website Interaktif &amp; Animasi</span><span>98%</span></div>
+                            <div class="w-full h-3.5 rounded-full bg-current/10 overflow-hidden border border-current/20">
+                                <div class="h-full bg-bronze-metallic rounded-full" style="width: 98%;"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-xs font-bold mb-1"><span>✨ Redesign UI/UX Anti-Bosan</span><span>95%</span></div>
+                            <div class="w-full h-3.5 rounded-full bg-current/10 overflow-hidden border border-current/20">
+                                <div class="h-full bg-cyanPop rounded-full" style="width: 95%;"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-xs font-bold mb-1"><span>🎨 Social Media Visual &amp; Branding</span><span>94%</span></div>
+                            <div class="w-full h-3.5 rounded-full bg-current/10 overflow-hidden border border-current/20">
+                                <div class="h-full bg-sunny rounded-full" style="width: 94%;"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-xs font-bold mb-1"><span>🎬 Video Editing &amp; Motion Viral</span><span>96%</span></div>
+                            <div class="w-full h-3.5 rounded-full bg-current/10 overflow-hidden border border-current/20">
+                                <div class="h-full bg-coral rounded-full" style="width: 96%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4-Step Alur Quest -->
+            <div>
+                <div class="text-center max-w-xl mx-auto mb-10">
+                    <h2 class="text-3xl font-extrabold">4 Langkah Alur Quest</h2>
+                    <p class="text-muted-ui mt-2">Proses kerja yang simpel, seru, dan anti-ribet dari awal sampai rilis.</p>
+                </div>
+                <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="card-arcade rounded-3xl p-6 space-y-3">
+                        <div class="w-12 h-12 rounded-2xl bg-sunny text-ink border-2 border-ink font-game font-extrabold text-xl flex items-center justify-center">01</div>
+                        <h3 class="text-lg font-extrabold">Briefing Santai</h3>
+                        <p class="text-sm text-muted-ui">Isi form Daftar Klien, ceritakan ide &amp; targetmu tanpa perlu bahasa teknis yang ribet.</p>
+                    </div>
+                    <div class="card-arcade rounded-3xl p-6 space-y-3">
+                        <div class="w-12 h-12 rounded-2xl bg-cyanPop text-ink border-2 border-ink font-game font-extrabold text-xl flex items-center justify-center">02</div>
+                        <h3 class="text-lg font-extrabold">Desain &amp; Prototype</h3>
+                        <p class="text-sm text-muted-ui">Kami bikin konsep visual &amp; preview awal biar kamu bisa langsung lihat arahnya.</p>
+                    </div>
+                    <div class="card-arcade rounded-3xl p-6 space-y-3">
+                        <div class="w-12 h-12 rounded-2xl bg-coral text-white border-2 border-ink font-game font-extrabold text-xl flex items-center justify-center">03</div>
+                        <h3 class="text-lg font-extrabold">Eksekusi &amp; Revisi</h3>
+                        <p class="text-sm text-muted-ui">Tim mulai eksekusi penuh sambil kasih update rutin dan ruang revisi yang fleksibel.</p>
+                    </div>
+                    <div class="card-arcade rounded-3xl p-6 space-y-3">
+                        <div class="w-12 h-12 rounded-2xl bg-bronze-metallic text-ink border-2 border-ink font-game font-extrabold text-xl flex items-center justify-center">04</div>
+                        <h3 class="text-lg font-extrabold">Launch &amp; Level Up</h3>
+                        <p class="text-sm text-muted-ui">Proyek resmi tayang! Brand kamu siap tampil menonjol dan makin mudah diingat.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             PAGE 4: DAFTAR KLIEN ("START NEW QUEST")
+             ===================================================== -->
+        <section id="page-register" class="page-section hidden max-w-4xl mx-auto px-4 sm:px-6 py-14">
+            <div class="text-center mb-10">
+                <span class="inline-block px-3.5 py-1 rounded-full bg-coral text-white border-2 border-ink font-game font-bold text-xs shadow-[2px_2px_0_#1C1929] mb-3">
+                    📜 START NEW QUEST
+                </span>
+                <h1 class="text-3xl sm:text-5xl font-extrabold">Daftar Sebagai Klien</h1>
+                <p class="text-muted-ui mt-2">Pilih layanan yang kamu butuhkan dan kirim detail singkatnya. Pesanmu langsung masuk ke Admin Panel Alaverich!</p>
+            </div>
+
+            <!-- Form Card -->
+            <div id="client-form-card" class="card-arcade rounded-3xl p-6 sm:p-10">
+                <form id="client-form" class="space-y-5">
+                    <div class="grid sm:grid-cols-2 gap-5">
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider mb-1.5">Nama Lengkap / Brand</label>
+                            <input type="text" id="cli-name" required placeholder="Contoh: Nadia / Kopi Senja" class="w-full px-4 py-3 rounded-xl border-2 border-ink/30 text-sm focus:outline-none focus:border-bronzeGold">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider mb-1.5">WhatsApp / Email Aktif</label>
+                            <input type="text" id="cli-contact" required placeholder="0812-xxxx-xxxx atau email@domain.com" class="w-full px-4 py-3 rounded-xl border-2 border-ink/30 text-sm focus:outline-none focus:border-bronzeGold">
+                        </div>
+                    </div>
+
+                    <div class="grid sm:grid-cols-2 gap-5">
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider mb-1.5">Pilih Layanan Jasa</label>
+                            <select id="cli-service" required class="w-full px-4 py-3 rounded-xl border-2 border-ink/30 text-sm font-semibold focus:outline-none focus:border-bronzeGold"></select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider mb-1.5">Estimasi Budget (Opsional)</label>
+                            <input type="text" id="cli-budget" placeholder="Contoh: Rp 1.000.000 - Rp 2.500.000" class="w-full px-4 py-3 rounded-xl border-2 border-ink/30 text-sm focus:outline-none focus:border-bronzeGold">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider mb-1.5">Catatan &amp; Konsep Proyek</label>
+                        <textarea id="cli-notes" rows="4" required placeholder="Ceritakan gambaran proyek, referensi, atau target waktu yang kamu mau..." class="w-full px-4 py-3 rounded-xl border-2 border-ink/30 text-sm focus:outline-none focus:border-bronzeGold"></textarea>
+                    </div>
+
+                    <button type="submit" class="btn-arcade w-full py-4 rounded-2xl bg-bronze-metallic text-ink font-game font-bold text-base flex items-center justify-center gap-2">
+                        <span>🚀</span> Kirim &amp; Mulai Quest (+50 XP)
+                    </button>
+                </form>
+            </div>
+
+            <!-- Celebratory Quest Accepted Screen -->
+            <div id="quest-accepted-card" class="hidden card-arcade rounded-3xl p-8 sm:p-12 text-center space-y-4">
+                <div class="w-20 h-20 mx-auto rounded-3xl bg-sunny text-ink border-2 border-ink flex items-center justify-center text-4xl shadow-[4px_4px_0_#1C1929]">🎉</div>
+                <h2 class="text-3xl font-extrabold text-bronze-metallic">QUEST ACCEPTED!</h2>
+                <p class="text-muted-ui max-w-md mx-auto">Data proyekmu sudah masuk ke markas <strong>Alaverich Jasa Digital</strong>. Tim kami akan segera menghubungimu lewat kontak yang kamu kirim!</p>
+                <div class="pt-3 flex flex-wrap justify-center gap-3">
+                    <button onclick="resetClientQuestView()" class="btn-arcade px-6 py-3 rounded-2xl bg-cyanPop text-ink font-game font-bold text-sm">Daftar Proyek Lain</button>
+                    <button onclick="navigateTo('home')" class="btn-arcade px-6 py-3 rounded-2xl surface-alt-ui font-game font-bold text-sm">Kembali ke Beranda</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- =========================================================
+         FOOTER
+         ========================================================= -->
+    <footer id="main-footer" class="text-white mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-10 flex flex-col md:flex-row items-center justify-between gap-6">
+            <div class="text-center md:text-left">
+                <div class="font-royal font-extrabold text-xl tracking-widest text-bronzeLight">ALAVERICH JASA DIGITAL</div>
+                <p class="text-xs text-white/65 mt-1">Website Interaktif • Redesign • Social Media Design • Video Editor</p>
+            </div>
+            <div class="flex flex-wrap justify-center gap-4 text-xs font-semibold">
+                <button onclick="navigateTo('home')" class="hover:text-bronzeLight transition">Beranda</button>
+                <button onclick="navigateTo('portfolio')" class="hover:text-bronzeLight transition">Portofolio</button>
+                <button onclick="navigateTo('about')" class="hover:text-bronzeLight transition">Tentang</button>
+                <button onclick="navigateTo('register')" class="hover:text-bronzeLight transition">Daftar Klien</button>
+                <button onclick="openAdminModal()" class="text-bronzeLight hover:underline">⚙️ Admin Panel</button>
+            </div>
+        </div>
+        <div class="border-t border-white/10 py-4 text-center text-xs text-white/50">
+            &copy; 2026 Alaverich Jasa Digital. All Rights Reserved.
+        </div>
+    </footer>
+
+    <!-- =========================================================
+         FLOATING XP & LEVEL PILL (BOTTOM-LEFT)
+         ========================================================= -->
+    <button onclick="openAchievementsModal()" title="Lihat Pencapaian & Level" class="fixed bottom-4 left-4 z-40 card-arcade rounded-2xl px-3.5 py-2 flex items-center gap-2.5 hover:scale-105 transition">
+        <div class="w-8 h-8 rounded-xl bg-bronze-metallic text-ink border-2 border-ink font-game font-extrabold text-sm flex items-center justify-center" id="xp-lvl-badge">1</div>
+        <div class="text-left">
+            <div class="flex items-center gap-2 text-[11px] font-bold leading-none mb-1">
+                <span>LVL <span id="xp-lvl-text">1</span></span>
+                <span class="text-muted-ui" id="xp-val-text">10/100 XP</span>
+            </div>
+            <div class="w-24 h-2 rounded-full bg-current/15 overflow-hidden">
+                <div id="xp-bar-fill" class="h-full bg-cyanPop transition-all duration-500" style="width: 10%;"></div>
+            </div>
+        </div>
+        <div class="pl-1.5 border-l border-current/15 text-xs font-game font-bold">
+            🏆 <span id="trophy-count">1</span>
+        </div>
+    </button>
+
+    <!-- =========================================================
+         ACHIEVEMENTS MODAL
+         ========================================================= -->
+    <div id="achievements-modal" class="hidden fixed inset-0 z-50 bg-black/65 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="card-arcade rounded-3xl max-w-md w-full p-6 space-y-4">
+            <div class="flex items-center justify-between">
+                <h3 class="text-xl font-extrabold flex items-center gap-2"><span>🏆</span> Pencapaian Kamu</h3>
+                <button onclick="closeAchievementsModal()" class="w-8 h-8 rounded-xl surface-alt-ui font-bold">&times;</button>
+            </div>
+            <div id="achievements-list" class="space-y-2.5"></div>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         PORTFOLIO DETAIL MODAL
+         ========================================================= -->
+    <div id="portfolio-modal" class="hidden fixed inset-0 z-50 bg-black/65 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="card-arcade rounded-3xl max-w-lg w-full overflow-hidden">
+            <div id="pm-header" class="h-44 flex items-center justify-center relative">
+                <button onclick="closePortfolioModal()" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-white text-ink border-2 border-ink font-bold">&times;</button>
+                <img id="pm-img" src="" alt="Preview" class="w-full h-full object-cover hidden">
+                <span id="pm-emoji" class="text-6xl">🚀</span>
+            </div>
+            <div class="p-6 space-y-3">
+                <div class="flex flex-wrap items-center gap-2">
+                    <span id="pm-cat" class="px-3 py-1 rounded-full bg-sunny text-ink border border-ink font-game font-bold text-xs"></span>
+                    <span id="pm-client" class="text-xs font-bold text-muted-ui"></span>
+                </div>
+                <h3 id="pm-title" class="text-2xl font-extrabold"></h3>
+                <p id="pm-desc" class="text-sm text-muted-ui leading-relaxed"></p>
+                <div id="pm-highlight" class="px-3.5 py-2 rounded-xl bg-cyanPop/15 border border-cyanPop/40 text-xs font-bold"></div>
+                <div class="flex gap-3 pt-2">
+                    <button id="pm-order-btn" class="btn-arcade flex-1 py-3 rounded-xl bg-bronze-metallic text-ink font-game font-bold text-sm">Ambil Quest Serupa</button>
+                    <button onclick="closePortfolioModal()" class="btn-arcade px-5 py-3 rounded-xl surface-alt-ui font-game font-bold text-sm">Tutup</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         ADMIN PANEL MODAL (PIN: alaverich2026)
+         ========================================================= -->
+    <div id="admin-modal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6">
+        <div class="card-arcade rounded-3xl max-w-5xl w-full max-h-[90vh] flex flex-col overflow-hidden">
+
+            <!-- Header -->
+            <div class="px-6 py-4 bg-obsidian text-white flex items-center justify-between border-b-2 border-bronzeGold">
+                <div>
+                    <h3 class="font-game font-bold text-lg text-bronzeLight">⚙️ Admin Panel Alaverich</h3>
+                    <p id="admin-sync-badge" class="text-[11px] text-white/70">Sinkronisasi siap...</p>
+                </div>
+                <button onclick="closeAdminModal()" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-lg">&times;</button>
+            </div>
+
+            <!-- Login View -->
+            <div id="admin-login-view" class="p-8 sm:p-12 text-center max-w-md mx-auto space-y-4">
+                <div class="w-16 h-16 mx-auto rounded-2xl bg-bronze-metallic text-ink border-2 border-ink flex items-center justify-center text-2xl">🔐</div>
+                <h4 class="text-2xl font-extrabold">Masuk Admin Panel</h4>
+                <p class="text-xs text-muted-ui">Kelola layanan, harga, portofolio, pesan klien, dan ulasan tanpa coding. (PIN Demo: <strong>alaverich2026</strong>)</p>
+                <form id="admin-login-form" class="space-y-3 pt-2">
+                    <input type="password" id="admin-pin-input" required placeholder="Masukkan PIN..." class="w-full px-4 py-3 rounded-xl border-2 border-ink/30 text-center font-bold tracking-widest focus:outline-none focus:border-bronzeGold">
+                    <p id="admin-pin-error" class="hidden text-xs font-bold text-coral">PIN salah! Gunakan: alaverich2026</p>
+                    <button type="submit" class="btn-arcade w-full py-3 rounded-xl bg-bronze-metallic text-ink font-game font-bold text-sm">Buka Dashboard</button>
+                </form>
+            </div>
+
+            <!-- Dashboard View -->
+            <div id="admin-dashboard-view" class="hidden flex-1 flex flex-col overflow-hidden">
+                <!-- Tabs -->
+                <div class="px-4 sm:px-6 py-3 surface-alt-ui border-b border-current/15 flex flex-wrap gap-2">
+                    <button onclick="switchAdminTab('services')" data-atab="services" class="admin-tab-btn px-3.5 py-2 rounded-xl font-game font-bold text-xs bg-sunny text-ink border-2 border-ink">🛠️ Layanan &amp; Harga</button>
+                    <button onclick="switchAdminTab('portfolio')" data-atab="portfolio" class="admin-tab-btn px-3.5 py-2 rounded-xl font-game font-bold text-xs surface-ui border border-current/20">🏆 Portofolio</button>
+                    <button onclick="switchAdminTab('messages')" data-atab="messages" class="admin-tab-btn px-3.5 py-2 rounded-xl font-game font-bold text-xs surface-ui border border-current/20">📩 Pesan &amp; Klien</button>
+                    <button onclick="switchAdminTab('reviews')" data-atab="reviews" class="admin-tab-btn px-3.5 py-2 rounded-xl font-game font-bold text-xs surface-ui border border-current/20">⭐ Kelola Ulasan</button>
+                </div>
+
+                <!-- Tab Panels -->
+                <div class="p-4 sm:p-6 overflow-y-auto flex-1 space-y-6">
+
+                    <!-- TAB 1: LAYANAN -->
+                    <div id="atab-services" class="admin-tab-panel space-y-5">
+                        <form id="admin-service-form" class="surface-alt-ui p-4 rounded-2xl border border-current/15 grid sm:grid-cols-2 lg:grid-cols-6 gap-3 items-end">
+                            <input type="hidden" id="as-id">
+                            <div>
+                                <label class="block text-[11px] font-bold mb-1">Nama Layanan</label>
+                                <input type="text" id="as-name" required placeholder="Desain Logo" class="w-full px-3 py-2 rounded-xl border border-current/25 text-xs">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-bold mb-1">Harga</label>
+                                <input type="text" id="as-price" required placeholder="Mulai Rp 500rb" class="w-full px-3 py-2 rounded-xl border border-current/25 text-xs">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-bold mb-1">Emoji</label>
+                                <input type="text" id="as-icon" required value="✨" class="w-full px-3 py-2 rounded-xl border border-current/25 text-xs">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-bold mb-1">Rarity Tag</label>
+                                <select id="as-rarity" class="w-full px-3 py-2 rounded-xl border border-current/25 text-xs font-bold">
+                                    <option value="LEGENDARY">LEGENDARY</option>
+                                    <option value="EPIC">EPIC</option>
+                                    <option value="RARE">RARE</option>
+                                    <option value="MYTHIC">MYTHIC</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-bold mb-1">Deskripsi</label>
+                                <input type="text" id="as-desc" required placeholder="Penjelasan singkat..." class="w-full px-3 py-2 rounded-xl border border-current/25 text-xs">
+                            </div>
+                            <div class="flex gap-1.5">
+                                <button type="submit" id="as-submit-btn" class="btn-arcade flex-1 py-2 rounded-xl bg-cyanPop text-ink font-game font-bold text-xs">Simpan</button>
+                                <button type="button" onclick="resetAdminServiceForm()" class="px-2.5 py-2 rounded-xl border border-current/25 text-xs font-bold">Batal</button>
+                            </div>
+                        </form>
+                        <div id="admin-services-list" class="space-y-2.5"></div>
+                    </div>
+
+                    <!-- TAB 2: PORTOFOLIO -->
+                    <div id="atab-portfolio" class="admin-tab-panel hidden space-y-5">
+                        <form id="admin-portfolio-form" class="surface-alt-ui p-4 rounded-2xl border border-current/15 grid sm:grid-cols-2 lg:grid-cols-6 gap-3 items-end">
+                            <input type="hidden" id="ap-id">
+                            <div>
+                                <label class="block text-[11px] font-bold mb-1">Judul Karya</label>
+                                <input type="text" id="ap-title" required placeholder="Web Kopi Senja" class="w-full px-3 py-2 rounded-xl border border-current/25 text-xs">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-bold mb-1">Kategori</label>
+                                <select id="ap-category" required class="w-full px-3 py-2 rounded-xl border border-current/25 text-xs font-semibold"></select>
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-bold mb-1">Nama Klien</label>
+                                <input type="text" id="ap-client" required placeholder="Kopi Senja ID" class="w-full px-3 py-2 rounded-xl border border-current/25 text-xs">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-bold mb-1">Highlight Hasil</label>
+                                <input type="text" id="ap-highlight" required placeholder="Traffic naik 3x!" class="w-full px-3 py-2 rounded-xl border border-current/25 text-xs">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-bold mb-1">URL Gambar (Opsional)</label>
+                                <input type="url" id="ap-image" placeholder="https://..." class="w-full px-3 py-2 rounded-xl border border-current/25 text-xs">
+                            </div>
+                            <div class="sm:col-span-2 lg:col-span-5">
+                                <label class="block text-[11px] font-bold mb-1">Deskripsi Proyek</label>
+                                <input type="text" id="ap-desc" required placeholder="Ceritakan konsep & hasil proyek..." class="w-full px-3 py-2 rounded-xl border border-current/25 text-xs">
+                            </div>
+                            <div class="flex gap-1.5">
+                                <button type="submit" id="ap-submit-btn" class="btn-arcade flex-1 py-2 rounded-xl bg-cyanPop text-ink font-game font-bold text-xs">Simpan</button>
+                                <button type="button" onclick="resetAdminPortfolioForm()" class="px-2.5 py-2 rounded-xl border border-current/25 text-xs font-bold">Batal</button>
+                            </div>
+                        </form>
+                        <div id="admin-portfolio-list" class="space-y-2.5"></div>
+                    </div>
+
+                    <!-- TAB 3: PESAN KLIEN -->
+                    <div id="atab-messages" class="admin-tab-panel hidden space-y-3">
+                        <div id="admin-messages-list" class="space-y-3"></div>
+                    </div>
+
+                    <!-- TAB 4: KELOLA ULASAN -->
+                    <div id="atab-reviews" class="admin-tab-panel hidden space-y-3">
+                        <div id="admin-reviews-list" class="space-y-3"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         JAVASCRIPT APPLICATION LOGIC + FIREBASE & FALLBACK
+         ========================================================= -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, collection, doc, setDoc, deleteDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // =========================================================
+        // 1. DEFAULT SEED DATA
+        // =========================================================
+        let servicesData = [
+            { id: 'srv-1', name: 'Jasa Pembuatan Website', price: 'Mulai Rp 1.500.000', icon: '💻', rarity: 'LEGENDARY', desc: 'Website interaktif, responsif, dan punya animasi unik yang bikin brand kamu langsung diingat.' },
+            { id: 'srv-2', name: 'Redesign Website', price: 'Mulai Rp 1.200.000', icon: '✨', rarity: 'EPIC', desc: 'Sulap website lama yang kaku jadi jauh lebih segar, nge-pop, dan nyaman diakses di HP.' },
+            { id: 'srv-3', name: 'Social Media Design', price: 'Mulai Rp 650.000', icon: '🎨', rarity: 'RARE', desc: 'Desain feed, story, & carousel estetik biar profil Instagram/TikTok bisnismu makin rame.' },
+            { id: 'srv-4', name: 'Video Editor', price: 'Mulai Rp 450.000', icon: '🎬', rarity: 'MYTHIC', desc: 'Editing Reels, TikTok, & YouTube dengan pacing asyik, motion dinamis, dan sound design juara.' }
+        ];
+
+        let portfolioData = [
+            { id: 'prt-1', title: 'Web Interaktif Kopi Senja', category: 'Jasa Pembuatan Website', client: 'Kopi Senja ID', highlight: '⚡ Order online naik 2.8x dalam 1 bulan', emoji: '☕', grad: 'linear-gradient(135deg,#1C1929,#B87333)', image: '', desc: 'Website katalog menu bergaya arcade ceria dengan animasi interaktif dan tombol order cepat.' },
+            { id: 'prt-2', title: 'Revamp Portal Turnamen Game', category: 'Redesign Website', client: 'Nusantara Esports', highlight: '🔥 Bounce rate turun 45%', emoji: '🎮', grad: 'linear-gradient(135deg,#0E1022,#00C2D1)', image: '', desc: 'Redesign total tampilan portal turnamen jadi lebih modern, cepat, dan mudah dipakai pemain.' },
+            { id: 'prt-3', title: 'Feed & Carousel Brand Skincare', category: 'Social Media Design', client: 'GlowBerry Official', highlight: '✨ Engagement melonjak 310%', emoji: '🍓', grad: 'linear-gradient(135deg,#FF5E5B,#FFD166)', image: '', desc: 'Paket 30 desain feed & story dengan warna ceria yang konsisten dan mudah dikenali.' },
+            { id: 'prt-4', title: 'Video Promo Reels Streetwear', category: 'Video Editor', client: 'UrbanVibe Cloth', highlight: '🚀 Tembus 450K+ views organik', emoji: '🎬', grad: 'linear-gradient(135deg,#141320,#D4AF37)', image: '', desc: 'Video promosi 30 detik dengan transisi cepat, kinetic typography, dan color grading tajam.' }
+        ];
+
+        let reviewsData = [
+            { id: 'rev-1', name: 'Dimas Aditya', service: 'Jasa Pembuatan Website', stars: 5, comment: 'Websitenya seru banget, beda dari kompetitor! Banyak customer yang muji tampilannya.' },
+            { id: 'rev-2', name: 'Sinta Maharani', service: 'Social Media Design', stars: 5, comment: 'Feed Instagram jadi kelihatan hidup dan ceria. Proses revisinya juga super santai!' },
+            { id: 'rev-3', name: 'Budi Santoso', service: 'Video Editor', stars: 5, comment: 'Editing video Reels-nya dapet banget ritmenya, langsung ramai yang nonton!' }
+        ];
+
+        let messagesData = [
+            { id: 'msg-1', name: 'Rina Wijaya', contact: '0812-3456-7890', service: 'Jasa Pembuatan Website', budget: 'Rp 2.000.000', notes: 'Mau bikin website interaktif untuk brand dessert box dengan gaya ceria.', status: 'Baru', createdAt: Date.now() - 3600000 }
+        ];
+
+        // App State
+        let currentPage = 'home';
+        let currentTheme = 'ceria';
+        let activePortfolioFilter = 'Semua';
+        let selectedReviewStars = 5;
+        let soundEnabled = true;
+        let isAdminLoggedIn = false;
+        let xp = 10;
+        let level = 1;
+
+        const ACHIEVEMENTS_CATALOG = [
+            { key: 'first_visit', title: 'Penjelajah Awal', desc: 'Berkunjung ke markas Alaverich Jasa Digital', xp: 10 },
+            { key: 'theme_switch', title: 'Ganti Gaya', desc: 'Mencoba mode tema berbeda di Navbar', xp: 15 },
+            { key: 'hero_boost', title: 'Booster Energi', desc: 'Menekan tombol Boost XP di Guild Card', xp: 20 },
+            { key: 'reviewer', title: 'Pemberi Ulasan', desc: 'Mengirim ulasan jujur untuk layanan Alaverich', xp: 30 },
+            { key: 'quest_starter', title: 'Calon Klien Hebat', desc: 'Mendaftar proyek baru di halaman Daftar Klien', xp: 50 }
+        ];
+        const unlockedAchievements = new Set();
+
+        const BONUS_TIPS = [
+            '🎁 Bonus: Gratis konsultasi konsep website 30 menit untuk klien baru!',
+            '💡 Tips: Website dengan animasi mikro bisa menaikkan daya ingat brand hingga 2x!',
+            '🔥 Promo Quest: Ambil paket Website + Social Media Design dapat potongan spesial!',
+            '⚡ Fun Fact: Warna bronze-emas + aksen ceria bikin brand terlihat unik sekaligus berkelas!'
+        ];
+
+        // Firebase State
+        let db = null;
+        let auth = null;
+        let fbUser = null;
+        let useFirebase = false;
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'alaverich-default-app';
+
+        // =========================================================
+        // 2. SAFE WEB AUDIO API (ARCADE SFX)
+        // =========================================================
+        let audioCtx = null;
+        function playSFX(type = 'click') {
+            if (!soundEnabled) return;
+            try {
+                const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                if (!AudioContextClass) return;
+                if (!audioCtx) audioCtx = new AudioContextClass();
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                const now = audioCtx.currentTime;
+
+                if (type === 'click') {
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(540, now);
+                    osc.frequency.exponentialRampToValueAtTime(780, now + 0.05);
+                    gain.gain.setValueAtTime(0.07, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+                    osc.start(now);
+                    osc.stop(now + 0.06);
+                } else if (type === 'pop') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(523, now);
+                    osc.frequency.setValueAtTime(659, now + 0.07);
+                    osc.frequency.setValueAtTime(880, now + 0.14);
+                    gain.gain.setValueAtTime(0.09, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+                    osc.start(now);
+                    osc.stop(now + 0.28);
+                } else if (type === 'levelup') {
+                    osc.type = 'square';
+                    osc.frequency.setValueAtTime(440, now);
+                    osc.frequency.setValueAtTime(554, now + 0.08);
+                    osc.frequency.setValueAtTime(659, now + 0.16);
+                    osc.frequency.setValueAtTime(880, now + 0.24);
+                    gain.gain.setValueAtTime(0.05, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.42);
+                    osc.start(now);
+                    osc.stop(now + 0.42);
+                }
+            } catch (e) { /* safe fallback */ }
+        }
+
+        window.toggleSound = () => {
+            soundEnabled = !soundEnabled;
+            document.getElementById('sfx-emoji').textContent = soundEnabled ? '🔊' : '🔇';
+            if (soundEnabled) playSFX('click');
+        };
+
+        // =========================================================
+        // 3. GAMIFICATION: XP, ACHIEVEMENTS, TOASTS & CONFETTI
+        // =========================================================
+        function updateXPUI() {
+            const needed = level * 100;
+            const pct = Math.min(100, Math.round((xp / needed) * 100));
+            document.getElementById('xp-lvl-badge').textContent = level;
+            document.getElementById('xp-lvl-text').textContent = level;
+            document.getElementById('xp-val-text').textContent = `${xp}/${needed} XP`;
+            document.getElementById('xp-bar-fill').style.width = `${pct}%`;
+            document.getElementById('trophy-count').textContent = unlockedAchievements.size;
+        }
+
+        function grantXP(amount, achKey = null) {
+            xp += amount;
+            const needed = level * 100;
+            if (xp >= needed) {
+                xp -= needed;
+                level += 1;
+                playSFX('levelup');
+                showToast(`🎉 LEVEL UP! Lv.${level}`, 'Keren! Kamu naik level di Alaverich!');
+            }
+            if (achKey && !unlockedAchievements.has(achKey)) {
+                unlockedAchievements.add(achKey);
+                const meta = ACHIEVEMENTS_CATALOG.find(a => a.key === achKey);
+                if (meta) showToast('🏆 Achievement Unlocked!', `${meta.title} (+${amount} XP)`);
+            }
+            updateXPUI();
+        }
+
+        function showToast(title, message) {
+            const container = document.getElementById('toast-container');
+            if (!container) return;
+            const el = document.createElement('div');
+            el.className = 'pointer-events-auto card-arcade rounded-2xl p-3 flex items-center gap-3 page-enter';
+            el.innerHTML = `
+                <div class="w-9 h-9 rounded-xl bg-bronze-metallic text-ink border-2 border-ink flex items-center justify-center text-base shrink-0">🏆</div>
+                <div class="min-w-0">
+                    <div class="font-game font-bold text-xs truncate">${title}</div>
+                    <div class="text-[11px] text-muted-ui leading-snug">${message}</div>
+                </div>
+            `;
+            container.appendChild(el);
+            setTimeout(() => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateX(12px)';
+                el.style.transition = 'all 0.25s ease';
+                setTimeout(() => el.remove(), 260);
+            }, 3200);
+        }
+
+        function launchConfetti() {
+            const canvas = document.getElementById('confetti-canvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            const colors = ['#FFD166', '#D4AF37', '#00C2D1', '#FF5E5B', '#F7DF9C'];
+            const pieces = Array.from({ length: 75 }, () => ({
+                x: canvas.width / 2,
+                y: canvas.height / 2,
+                vx: (Math.random() - 0.5) * 14,
+                vy: (Math.random() - 0.75) * 14,
+                size: Math.random() * 7 + 4,
+                color: colors[Math.floor(Math.random() * colors.length)],
+                life: 75
+            }));
+            function step() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                let alive = false;
+                pieces.forEach(p => {
+                    if (p.life > 0) {
+                        alive = true;
+                        p.x += p.vx;
+                        p.y += p.vy;
+                        p.vy += 0.32;
+                        p.life--;
+                        ctx.fillStyle = p.color;
+                        ctx.fillRect(p.x, p.y, p.size, p.size);
+                    }
+                });
+                if (alive) requestAnimationFrame(step);
+                else ctx.clearRect(0, 0, canvas.width, canvas.height);
+            }
+            step();
+        }
+
+        window.openAchievementsModal = () => {
+            playSFX('click');
+            const list = document.getElementById('achievements-list');
+            list.innerHTML = ACHIEVEMENTS_CATALOG.map(a => {
+                const done = unlockedAchievements.has(a.key);
+                return `
+                    <div class="p-3 rounded-2xl border-2 ${done ? 'border-bronzeGold bg-sunny/15' : 'border-current/15 opacity-55'} flex items-center justify-between gap-3">
+                        <div>
+                            <div class="font-game font-bold text-sm">${done ? '🏆' : '🔒'} ${a.title}</div>
+                            <div class="text-xs text-muted-ui">${a.desc}</div>
+                        </div>
+                        <span class="text-xs font-game font-bold text-bronzeDeep shrink-0">+${a.xp} XP</span>
+                    </div>
+                `;
+            }).join('');
+            document.getElementById('achievements-modal').classList.remove('hidden');
+        };
+        window.closeAchievementsModal = () => document.getElementById('achievements-modal').classList.add('hidden');
+
+        // Hero Boost Button & 3D Tilt
+        window.triggerHeroBoost = () => {
+            playSFX('pop');
+            launchConfetti();
+            grantXP(20, 'hero_boost');
+            const tipBox = document.getElementById('hero-bonus-tip');
+            tipBox.textContent = BONUS_TIPS[Math.floor(Math.random() * BONUS_TIPS.length)];
+            tipBox.classList.remove('hidden');
+        };
+
+        const guildCard = document.getElementById('guild-card-3d');
+        if (guildCard) {
+            guildCard.addEventListener('mousemove', (e) => {
+                const rect = guildCard.getBoundingClientRect();
+                const x = (e.clientX - rect.left) / rect.width - 0.5;
+                const y = (e.clientY - rect.top) / rect.height - 0.5;
+                guildCard.style.transform = `perspective(800px) rotateY(${x * 12}deg) rotateX(${-y * 12}deg)`;
+            });
+            guildCard.addEventListener('mouseleave', () => {
+                guildCard.style.transform = 'perspective(800px) rotateY(0deg) rotateX(0deg)';
+            });
+        }
+
+        // =========================================================
+        // 4. 4-MODE THEME SWITCHER
+        // =========================================================
+        const THEME_NAMES = { ceria: 'Ceria 🎨', terang: 'Terang ☀️', gelap: 'Gelap 🌙', elegan: 'Elegan 👑' };
+        window.setTheme = (mode, silent = false) => {
+            currentTheme = mode;
+            document.body.setAttribute('data-theme', mode);
+            document.querySelectorAll('.theme-seg-btn').forEach(btn => {
+                const active = btn.dataset.themeBtn === mode;
+                btn.classList.toggle('bg-bronze-metallic', active);
+                btn.classList.toggle('shadow-sm', active);
+                btn.classList.toggle('scale-105', active);
+            });
+            if (!silent) {
+                playSFX('click');
+                grantXP(15, 'theme_switch');
+                showToast(`Mode ${THEME_NAMES[mode]}`, 'Tampilan langsung disesuaikan!');
+            }
+        };
+
+        // =========================================================
+        // 5. SPA NAVIGATION
+        // =========================================================
+        function updateNavActive() {
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.toggle('nav-link-active', btn.dataset.nav === currentPage);
+            });
+        }
+
+        window.navigateTo = (page, preselectService = null) => {
+            playSFX('click');
+            currentPage = page;
+            document.querySelectorAll('.page-section').forEach(sec => sec.classList.add('hidden'));
+            const el = document.getElementById(`page-${page}`);
+            if (el) {
+                el.classList.remove('hidden', 'page-enter');
+                void el.offsetWidth;
+                el.classList.add('page-enter');
+            }
+            document.getElementById('mobile-menu').classList.add('hidden');
+            updateNavActive();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            if (preselectService) {
+                const sel = document.getElementById('cli-service');
+                if (sel) sel.value = preselectService;
+            }
+        };
+
+        window.toggleMobileMenu = () => {
+            playSFX('click');
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        };
+
+        // =========================================================
+        // 6. DYNAMIC RENDERING
+        // =========================================================
+        function esc(str = '') {
+            return String(str).replace(/[&<>"']/g, m => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[m]));
+        }
+
+        function rarityBadgeClass(rarity) {
+            if (rarity === 'LEGENDARY') return 'bg-sunny text-ink';
+            if (rarity === 'EPIC') return 'bg-cyanPop text-ink';
+            if (rarity === 'MYTHIC') return 'bg-coral text-white';
+            return 'bg-bronze-metallic text-ink';
+        }
+
+        function renderAll() {
+            renderServices();
+            syncServiceSelectors();
+            renderPortfolioFilters();
+            renderPortfolioGrid();
+            renderReviews();
+            renderAdminLists();
+        }
+
+        function renderServices() {
+            const grid = document.getElementById('services-grid');
+            if (!grid) return;
+            grid.innerHTML = servicesData.map(s => `
+                <div class="card-arcade rounded-3xl p-6 flex flex-col justify-between hover:-translate-y-1.5">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-4">
+                            <div class="w-14 h-14 rounded-2xl surface-alt-ui border-2 border-current/25 flex items-center justify-center text-3xl">${esc(s.icon || '✨')}</div>
+                            <span class="px-2.5 py-0.5 rounded-full border-2 border-ink font-game font-bold text-[10px] ${rarityBadgeClass(s.rarity)}">${esc(s.rarity || 'RARE')}</span>
+                        </div>
+                        <h3 class="text-xl font-extrabold mb-1.5">${esc(s.name)}</h3>
+                        <p class="text-xs text-muted-ui leading-relaxed mb-4">${esc(s.desc)}</p>
+                    </div>
+                    <div class="pt-3 border-t border-current/15 space-y-3">
+                        <div class="font-game font-extrabold text-base text-bronze-metallic">${esc(s.price)}</div>
+                        <button onclick="navigateTo('register', '${esc(s.name)}')" class="btn-arcade w-full py-2.5 rounded-xl bg-sunny text-ink font-game font-bold text-xs">
+                            Ambil Quest &rarr;
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function syncServiceSelectors() {
+            const revSel = document.getElementById('rev-service');
+            const cliSel = document.getElementById('cli-service');
+            const apCat = document.getElementById('ap-category');
+            const revFilter = document.getElementById('rev-filter-select');
+            const revPills = document.getElementById('review-service-pills');
+
+            const opts = servicesData.map(s => `<option value="${esc(s.name)}">${esc(s.icon)} ${esc(s.name)}</option>`).join('');
+            if (revSel) {
+                const prev = revSel.value;
+                revSel.innerHTML = opts;
+                if (prev && servicesData.some(s => s.name === prev)) revSel.value = prev;
+            }
+            if (cliSel) {
+                const prev = cliSel.value;
+                cliSel.innerHTML = opts;
+                if (prev && servicesData.some(s => s.name === prev)) cliSel.value = prev;
+            }
+            if (apCat) apCat.innerHTML = opts;
+            if (revFilter) {
+                const prevF = revFilter.value || 'Semua';
+                revFilter.innerHTML = `<option value="Semua">Semua Layanan</option>` + servicesData.map(s => `<option value="${esc(s.name)}">${esc(s.name)}</option>`).join('');
+                revFilter.value = prevF;
+            }
+            if (revPills && revSel) {
+                revPills.innerHTML = servicesData.map(s => {
+                    const active = revSel.value === s.name;
+                    return `<button type="button" onclick="pickReviewService('${esc(s.name)}')" class="px-2.5 py-1 rounded-lg border text-[11px] font-bold transition ${active ? 'bg-sunny text-ink border-ink' : 'surface-alt-ui border-current/20'}">${esc(s.icon)} ${esc(s.name)}</button>`;
+                }).join('');
+            }
+        }
+
+        window.pickReviewService = (name) => {
+            playSFX('click');
+            const sel = document.getElementById('rev-service');
+            if (sel) sel.value = name;
+            syncServiceSelectors();
+        };
+
+        document.getElementById('rev-service').addEventListener('change', () => syncServiceSelectors());
+
+        function renderPortfolioFilters() {
+            const wrap = document.getElementById('portfolio-filters');
+            if (!wrap) return;
+            const cats = ['Semua', ...servicesData.map(s => s.name)];
+            wrap.innerHTML = cats.map(c => `
+                <button onclick="setPortfolioFilter('${esc(c)}')" class="btn-arcade px-4 py-2 rounded-xl font-game font-bold text-xs ${activePortfolioFilter === c ? 'bg-sunny text-ink' : 'surface-ui'}">${esc(c)}</button>
+            `).join('');
+        }
+
+        window.setPortfolioFilter = (cat) => {
+            playSFX('click');
+            activePortfolioFilter = cat;
+            renderPortfolioFilters();
+            renderPortfolioGrid();
+        };
+
+        function renderPortfolioGrid() {
+            const grid = document.getElementById('portfolio-grid');
+            if (!grid) return;
+            const list = activePortfolioFilter === 'Semua'
+                ? portfolioData
+                : portfolioData.filter(p => p.category === activePortfolioFilter);
+
+            if (!list.length) {
+                grid.innerHTML = `<div class="col-span-full text-center py-12 text-muted-ui font-semibold">Belum ada portofolio untuk kategori ini. Tambahkan lewat Admin Panel!</div>`;
+                return;
+            }
+
+            grid.innerHTML = list.map(p => `
+                <div onclick="openPortfolioModal('${p.id}')" class="card-arcade rounded-3xl overflow-hidden cursor-pointer group hover:-translate-y-1.5 flex flex-col">
+                    <div class="h-44 flex items-center justify-center relative overflow-hidden" style="background:${p.grad || 'linear-gradient(135deg,#1C1929,#B87333)'}">
+                        ${p.image
+                            ? `<img src="${esc(p.image)}" alt="${esc(p.title)}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" onerror="this.style.display='none'">`
+                            : `<span class="text-5xl group-hover:scale-110 transition duration-300">${esc(p.emoji || '🚀')}</span>`
+                        }
+                        <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-sunny text-ink border-2 border-ink font-game font-bold text-[10px]">${esc(p.category)}</span>
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col justify-between space-y-3">
+                        <div>
+                            <div class="text-[11px] font-bold text-muted-ui mb-0.5">Klien: ${esc(p.client || 'Alaverich Partner')}</div>
+                            <h3 class="text-lg font-extrabold leading-snug">${esc(p.title)}</h3>
+                            <p class="text-xs text-muted-ui mt-1 line-clamp-2">${esc(p.desc)}</p>
+                        </div>
+                        <div class="px-3 py-1.5 rounded-xl bg-cyanPop/15 text-xs font-bold border border-cyanPop/30">${esc(p.highlight || '✨ Hasil Maksimal')}</div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        window.openPortfolioModal = (id) => {
+            const p = portfolioData.find(x => x.id === id);
+            if (!p) return;
+            playSFX('click');
+            document.getElementById('pm-header').style.background = p.grad || 'linear-gradient(135deg,#1C1929,#B87333)';
+            const img = document.getElementById('pm-img');
+            const em = document.getElementById('pm-emoji');
+            if (p.image) {
+                img.src = p.image;
+                img.classList.remove('hidden');
+                em.classList.add('hidden');
+            } else {
+                img.classList.add('hidden');
+                em.textContent = p.emoji || '🚀';
+                em.classList.remove('hidden');
+            }
+            document.getElementById('pm-cat').textContent = p.category;
+            document.getElementById('pm-client').textContent = `Klien: ${p.client || '-'}`;
+            document.getElementById('pm-title').textContent = p.title;
+            document.getElementById('pm-desc').textContent = p.desc;
+            document.getElementById('pm-highlight').textContent = p.highlight || '✨ Hasil Maksimal';
+            document.getElementById('pm-order-btn').onclick = () => {
+                closePortfolioModal();
+                navigateTo('register', p.category);
+            };
+            document.getElementById('portfolio-modal').classList.remove('hidden');
+        };
+        window.closePortfolioModal = () => document.getElementById('portfolio-modal').classList.add('hidden');
+
+        // Reviews
+        window.setReviewStars = (n) => {
+            playSFX('click');
+            selectedReviewStars = n;
+            const labels = ['', '1/5 Kurang', '2/5 Lumayan', '3/5 Bagus', '4/5 Keren!', '5/5 Gokil!'];
+            document.getElementById('star-label').textContent = labels[n];
+            document.querySelectorAll('.star-btn').forEach(btn => {
+                const v = Number(btn.dataset.star);
+                btn.classList.toggle('text-sunny', v <= n);
+                btn.classList.toggle('opacity-25', v > n);
+            });
+        };
+
+        window.renderReviews = () => {
+            const wrap = document.getElementById('reviews-list');
+            const filterVal = document.getElementById('rev-filter-select')?.value || 'Semua';
+            if (!wrap) return;
+            const list = filterVal === 'Semua' ? reviewsData : reviewsData.filter(r => r.service === filterVal);
+            if (!list.length) {
+                wrap.innerHTML = `<div class="col-span-full card-arcade rounded-2xl p-6 text-center text-sm text-muted-ui">Belum ada ulasan untuk layanan ini. Jadilah yang pertama!</div>`;
+                return;
+            }
+            wrap.innerHTML = list.map(r => `
+                <div class="card-arcade rounded-2xl p-5 space-y-2.5">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="font-game font-bold text-sm truncate">${esc(r.name)}</span>
+                        <span class="text-sunny text-sm">${'★'.repeat(r.stars)}${'☆'.repeat(5 - r.stars)}</span>
+                    </div>
+                    <span class="inline-block px-2.5 py-0.5 rounded-full bg-cyanPop/15 text-cyanPop text-[11px] font-bold">${esc(r.service)}</span>
+                    <p class="text-xs text-muted-ui leading-relaxed">"${esc(r.comment)}"</p>
+                </div>
+            `).join('');
+        };
+
+        // =========================================================
+        // 7. FORM SUBMISSIONS
+        // =========================================================
+        document.getElementById('review-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const item = {
+                id: 'rev-' + Date.now(),
+                name: document.getElementById('rev-name').value.trim(),
+                service: document.getElementById('rev-service').value,
+                stars: selectedReviewStars,
+                comment: document.getElementById('rev-comment').value.trim(),
+                createdAt: Date.now()
+            };
+            await saveDoc('reviews', item);
+            e.target.reset();
+            setReviewStars(5);
+            syncServiceSelectors();
+            playSFX('pop');
+            launchConfetti();
+            grantXP(30, 'reviewer');
+            showToast('Ulasan Terkirim! ⭐', 'Terima kasih sudah mengulas Alaverich!');
+        });
+
+        document.getElementById('client-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const item = {
+                id: 'msg-' + Date.now(),
+                name: document.getElementById('cli-name').value.trim(),
+                contact: document.getElementById('cli-contact').value.trim(),
+                service: document.getElementById('cli-service').value,
+                budget: document.getElementById('cli-budget').value.trim() || 'Belum ditentukan',
+                notes: document.getElementById('cli-notes').value.trim(),
+                status: 'Baru',
+                createdAt: Date.now()
+            };
+            await saveDoc('messages', item);
+            e.target.reset();
+            playSFX('pop');
+            launchConfetti();
+            grantXP(50, 'quest_starter');
+            document.getElementById('client-form-card').classList.add('hidden');
+            document.getElementById('quest-accepted-card').classList.remove('hidden');
+        });
+
+        window.resetClientQuestView = () => {
+            playSFX('click');
+            document.getElementById('quest-accepted-card').classList.add('hidden');
+            document.getElementById('client-form-card').classList.remove('hidden');
+        };
+
+        // =========================================================
+        // 8. ADMIN PANEL (PIN: alaverich2026)
+        // =========================================================
+        window.openAdminModal = () => {
+            playSFX('click');
+            document.getElementById('admin-modal').classList.remove('hidden');
+            if (isAdminLoggedIn) {
+                document.getElementById('admin-login-view').classList.add('hidden');
+                document.getElementById('admin-dashboard-view').classList.remove('hidden');
+                renderAdminLists();
+            } else {
+                document.getElementById('admin-login-view').classList.remove('hidden');
+                document.getElementById('admin-dashboard-view').classList.add('hidden');
+                document.getElementById('admin-pin-error').classList.add('hidden');
+            }
+        };
+        window.closeAdminModal = () => document.getElementById('admin-modal').classList.add('hidden');
+
+        document.getElementById('admin-login-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            if (document.getElementById('admin-pin-input').value.trim() === 'alaverich2026') {
+                isAdminLoggedIn = true;
+                playSFX('pop');
+                document.getElementById('admin-login-view').classList.add('hidden');
+                document.getElementById('admin-dashboard-view').classList.remove('hidden');
+                renderAdminLists();
+            } else {
+                document.getElementById('admin-pin-error').classList.remove('hidden');
+            }
+        });
+
+        window.switchAdminTab = (tab) => {
+            playSFX('click');
+            document.querySelectorAll('.admin-tab-panel').forEach(p => p.classList.add('hidden'));
+            document.getElementById(`atab-${tab}`).classList.remove('hidden');
+            document.querySelectorAll('.admin-tab-btn').forEach(b => {
+                const active = b.dataset.atab === tab;
+                b.className = active
+                    ? 'admin-tab-btn px-3.5 py-2 rounded-xl font-game font-bold text-xs bg-sunny text-ink border-2 border-ink'
+                    : 'admin-tab-btn px-3.5 py-2 rounded-xl font-game font-bold text-xs surface-ui border border-current/20';
+            });
+        };
+
+        function renderAdminLists() {
+            const sList = document.getElementById('admin-services-list');
+            if (sList) {
+                sList.innerHTML = servicesData.map(s => `
+                    <div class="surface-ui p-3.5 rounded-2xl border border-current/15 flex flex-wrap items-center justify-between gap-3">
+                        <div class="flex items-center gap-3">
+                            <span class="text-2xl">${esc(s.icon)}</span>
+                            <div>
+                                <div class="font-game font-bold text-sm">${esc(s.name)} <span class="text-bronzeDeep ml-1">(${esc(s.price)})</span> <span class="text-[10px] px-2 py-0.5 rounded-full bg-sunny/40 text-ink ml-1">${esc(s.rarity)}</span></div>
+                                <div class="text-xs text-muted-ui">${esc(s.desc)}</div>
+                            </div>
+                        </div>
+                        <div class="flex gap-2">
+                            <button onclick="editAdminService('${s.id}')" class="px-3 py-1.5 rounded-lg bg-cyanPop/20 text-cyanPop font-bold text-xs">Edit</button>
+                            <button onclick="deleteAdminItem('services','${s.id}')" class="px-3 py-1.5 rounded-lg bg-coral/20 text-coral font-bold text-xs">Hapus</button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            const pList = document.getElementById('admin-portfolio-list');
+            if (pList) {
+                pList.innerHTML = portfolioData.map(p => `
+                    <div class="surface-ui p-3.5 rounded-2xl border border-current/15 flex flex-wrap items-center justify-between gap-3">
+                        <div>
+                            <div class="font-game font-bold text-sm">${esc(p.title)} <span class="text-[10px] px-2 py-0.5 rounded-full bg-sunny/40 text-ink ml-1">${esc(p.category)}</span></div>
+                            <div class="text-xs text-muted-ui">Klien: ${esc(p.client)} &bull; ${esc(p.highlight)}</div>
+                        </div>
+                        <div class="flex gap-2">
+                            <button onclick="editAdminPortfolio('${p.id}')" class="px-3 py-1.5 rounded-lg bg-cyanPop/20 text-cyanPop font-bold text-xs">Edit</button>
+                            <button onclick="deleteAdminItem('portfolio','${p.id}')" class="px-3 py-1.5 rounded-lg bg-coral/20 text-coral font-bold text-xs">Hapus</button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            const mList = document.getElementById('admin-messages-list');
+            if (mList) {
+                mList.innerHTML = messagesData.length ? messagesData.map(m => `
+                    <div class="surface-ui p-4 rounded-2xl border border-current/15 space-y-2">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div>
+                                <span class="font-game font-bold text-sm">${esc(m.name)}</span>
+                                <span class="text-xs text-muted-ui ml-2">${esc(m.contact)}</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <select onchange="updateMessageStatus('${m.id}', this.value)" class="px-2.5 py-1 rounded-lg border border-current/25 text-xs font-bold">
+                                    <option value="Baru" ${m.status === 'Baru' ? 'selected' : ''}>🟡 Baru</option>
+                                    <option value="Diproses" ${m.status === 'Diproses' ? 'selected' : ''}>🔵 Diproses</option>
+                                    <option value="Selesai" ${m.status === 'Selesai' ? 'selected' : ''}>🟢 Selesai</option>
+                                </select>
+                                <button onclick="deleteAdminItem('messages','${m.id}')" class="px-2.5 py-1 rounded-lg bg-coral/20 text-coral font-bold text-xs">Hapus</button>
+                            </div>
+                        </div>
+                        <div class="text-xs font-bold text-bronzeDeep">Layanan: ${esc(m.service)} &bull; Budget: ${esc(m.budget)}</div>
+                        <p class="text-xs text-muted-ui">${esc(m.notes)}</p>
+                    </div>
+                `).join('') : `<div class="text-center py-8 text-xs text-muted-ui">Belum ada pesan klien masuk.</div>`;
+            }
+
+            const rList = document.getElementById('admin-reviews-list');
+            if (rList) {
+                rList.innerHTML = reviewsData.length ? reviewsData.map(r => `
+                    <div class="surface-ui p-3.5 rounded-2xl border border-current/15 flex items-center justify-between gap-3">
+                        <div>
+                            <div class="font-game font-bold text-sm">${esc(r.name)} <span class="text-sunny ml-1">${'★'.repeat(r.stars)}</span> <span class="text-xs text-cyanPop ml-1">(${esc(r.service)})</span></div>
+                            <div class="text-xs text-muted-ui">"${esc(r.comment)}"</div>
+                        </div>
+                        <button onclick="deleteAdminItem('reviews','${r.id}')" class="px-3 py-1.5 rounded-lg bg-coral/20 text-coral font-bold text-xs shrink-0">Hapus</button>
+                    </div>
+                `).join('') : `<div class="text-center py-8 text-xs text-muted-ui">Belum ada ulasan.</div>`;
+            }
+        }
+
+        // Admin CRUD
+        document.getElementById('admin-service-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const id = document.getElementById('as-id').value || ('srv-' + Date.now());
+            const item = {
+                id,
+                name: document.getElementById('as-name').value.trim(),
+                price: document.getElementById('as-price').value.trim(),
+                icon: document.getElementById('as-icon').value.trim() || '✨',
+                rarity: document.getElementById('as-rarity').value,
+                desc: document.getElementById('as-desc').value.trim()
+            };
+            await saveDoc('services', item);
+            resetAdminServiceForm();
+            playSFX('pop');
+            showToast('Layanan Disimpan!', `${item.name} otomatis sinkron ke semua halaman.`);
+        });
+
+        window.editAdminService = (id) => {
+            const s = servicesData.find(x => x.id === id);
+            if (!s) return;
+            document.getElementById('as-id').value = s.id;
+            document.getElementById('as-name').value = s.name;
+            document.getElementById('as-price').value = s.price;
+            document.getElementById('as-icon').value = s.icon;
+            document.getElementById('as-rarity').value = s.rarity || 'RARE';
+            document.getElementById('as-desc').value = s.desc;
+            document.getElementById('as-submit-btn').textContent = 'Update';
+        };
+        window.resetAdminServiceForm = () => {
+            document.getElementById('admin-service-form').reset();
+            document.getElementById('as-id').value = '';
+            document.getElementById('as-submit-btn').textContent = 'Simpan';
+        };
+
+        document.getElementById('admin-portfolio-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const id = document.getElementById('ap-id').value || ('prt-' + Date.now());
+            const item = {
+                id,
+                title: document.getElementById('ap-title').value.trim(),
+                category: document.getElementById('ap-category').value,
+                client: document.getElementById('ap-client').value.trim(),
+                highlight: document.getElementById('ap-highlight').value.trim(),
+                image: document.getElementById('ap-image').value.trim(),
+                desc: document.getElementById('ap-desc').value.trim(),
+                emoji: '🚀',
+                grad: 'linear-gradient(135deg,#1C1929,#B87333)'
+            };
+            await saveDoc('portfolio', item);
+            resetAdminPortfolioForm();
+            playSFX('pop');
+            showToast('Portofolio Disimpan!', `${item.title} sudah tampil di Hall of Fame.`);
+        });
+
+        window.editAdminPortfolio = (id) => {
+            const p = portfolioData.find(x => x.id === id);
+            if (!p) return;
+            document.getElementById('ap-id').value = p.id;
+            document.getElementById('ap-title').value = p.title;
+            document.getElementById('ap-category').value = p.category;
+            document.getElementById('ap-client').value = p.client || '';
+            document.getElementById('ap-highlight').value = p.highlight || '';
+            document.getElementById('ap-image').value = p.image || '';
+            document.getElementById('ap-desc').value = p.desc;
+            document.getElementById('ap-submit-btn').textContent = 'Update';
+        };
+        window.resetAdminPortfolioForm = () => {
+            document.getElementById('admin-portfolio-form').reset();
+            document.getElementById('ap-id').value = '';
+            document.getElementById('ap-submit-btn').textContent = 'Simpan';
+        };
+
+        window.updateMessageStatus = async (id, status) => {
+            const m = messagesData.find(x => x.id === id);
+            if (!m) return;
+            m.status = status;
+            await saveDoc('messages', m);
+            showToast('Status Diperbarui', `${m.name} ditandai: ${status}`);
+        };
+
+        window.deleteAdminItem = async (col, id) => {
+            playSFX('click');
+            await removeDoc(col, id);
+            showToast('Data Dihapus', 'Perubahan langsung diterapkan.');
+        };
+
+        // =========================================================
+        // 9. DATA LAYER (FIREBASE FIRESTORE + SAFE IN-MEMORY FALLBACK)
+        // =========================================================
+        function getArr(col) {
+            if (col === 'services') return servicesData;
+            if (col === 'portfolio') return portfolioData;
+            if (col === 'reviews') return reviewsData;
+            return messagesData;
+        }
+        function setArr(col, arr) {
+            if (col === 'services') servicesData = arr;
+            else if (col === 'portfolio') portfolioData = arr;
+            else if (col === 'reviews') reviewsData = arr;
+            else messagesData = arr;
+        }
+
+        async function saveDoc(col, item) {
+            const arr = getArr(col);
+            const idx = arr.findIndex(x => x.id === item.id);
+            if (idx >= 0) arr[idx] = item;
+            else arr.unshift(item);
+            renderAll();
+            if (useFirebase && db && fbUser) {
+                try { await setDoc(doc(db, 'artifacts', appId, 'public', 'data', col, item.id), item); } catch (e) {}
+            }
+        }
+
+        async function removeDoc(col, id) {
+            setArr(col, getArr(col).filter(x => x.id !== id));
+            renderAll();
+            if (useFirebase && db && fbUser) {
+                try { await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', col, id)); } catch (e) {}
+            }
+        }
+
+        async function initFirebase() {
+            const badge = document.getElementById('admin-sync-badge');
+            try {
+                if (typeof __firebase_config === 'undefined' || !__firebase_config) throw new Error('No config');
+                const config = typeof __firebase_config === 'string' ? JSON.parse(__firebase_config) : __firebase_config;
+                const app = initializeApp(config);
+                auth = getAuth(app);
+                db = getFirestore(app);
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    await signInWithCustomToken(auth, __initial_auth_token);
+                } else {
+                    await signInAnonymously(auth);
+                }
+                fbUser = auth.currentUser;
+                if (!fbUser) throw new Error('No user');
+                useFirebase = true;
+                if (badge) badge.textContent = 'Firebase Cloud Real-time Aktif 🟢';
+
+                ['services', 'portfolio', 'reviews', 'messages'].forEach(col => {
+                    onSnapshot(
+                        collection(db, 'artifacts', appId, 'public', 'data', col),
+                        (snap) => {
+                            if (!snap.empty) {
+                                setArr(col, snap.docs.map(d => ({ id: d.id, ...d.data() })));
+                                renderAll();
+                            }
+                        },
+                        () => {}
+                    );
+                });
+            } catch (err) {
+                useFirebase = false;
+                if (badge) badge.textContent = 'Mode Preview Instan Aktif ⚡ (Tanpa Error)';
+            }
+        }
+
+        // =========================================================
+        // 10. BOOTSTRAP
+        // =========================================================
+        window.addEventListener('load', () => {
+            setTheme('ceria', true);
+            updateNavActive();
+            renderAll();
+            initFirebase();
+            grantXP(10, 'first_visit');
+        });
+    </script>
+</body>
+</html>
